@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quavo · work from home, live easier</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: #fbfdff;
+            color: #1f2a41;
+            line-height: 1.5;
+        }
+
+        /* smooth scroll & consistent spacing */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header / navigation (very light) */
+        .navbar {
+            padding: 24px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1e3a;
+        }
+        .logo span {
+            color: #3a67d9;
+            font-weight: 300;
+            margin-left: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2e405b;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #3a67d9;
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: #3a67d9;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: 60px;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -8px rgba(58,103,217,0.3);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+        .btn i {
+            font-size: 0.9rem;
+        }
+        .btn:hover {
+            background-color: #1f4bce;
+            box-shadow: 0 12px 24px -8px rgba(58,103,217,0.5);
+        }
+        .btn-outline-light {
+            background-color: transparent;
+            border: 1.5px solid rgba(255,255,255,0.3);
+            box-shadow: none;
+            color: white;
+        }
+        .btn-outline-light:hover {
+            background-color: white;
+            color: #1f2a41;
+            border-color: white;
+        }
+
+        /* hero */
+        .hero {
+            padding: 60px 0 80px 0;
+            background: linear-gradient(145deg, #f0f5ff 0%, #ffffff 70%);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: rgba(58,103,217,0.08);
+            color: #3a67d9;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 24px;
+            letter-spacing: 0.3px;
+        }
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0a1a32;
+            margin-bottom: 24px;
+        }
+        .hero-content h1 span {
+            color: #3a67d9;
+            border-bottom: 4px solid #dce5ff;
+        }
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #2b3f5c;
+            max-width: 550px;
+            margin-bottom: 36px;
+        }
+        .hero-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        .hero-visual {
+            flex: 1;
+            background: rgba(220, 230, 255, 0.4);
+            padding: 30px 30px 30px 30px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            text-align: center;
+        }
+        .hero-visual i {
+            font-size: 7rem;
+            color: #2b4f9e;
+            opacity: 0.4;
+        }
+        .hero-visual p {
+            font-size: 1.1rem;
+            color: #384b6d;
+            font-weight: 400;
+        }
+
+        /* sections general */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #0b1e3a;
+            margin-bottom: 20px;
+        }
+        .section-sub {
+            font-size: 1.2rem;
+            color: #4e607b;
+            max-width: 700px;
+            margin-bottom: 48px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 36px 24px 32px 24px;
+            box-shadow: 0 15px 35px -12px rgba(0,20,40,0.1);
+            border: 1px solid #f0f3fa;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+        }
+        .card-icon {
+            background: #e9efff;
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 28px;
+        }
+        .card-icon i {
+            font-size: 2.2rem;
+            color: #3a67d9;
+        }
+        .card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #0f233f;
+        }
+        .card p {
+            color: #475d7a;
+            margin-bottom: 28px;
+        }
+        .card .btn-link {
+            text-decoration: none;
+            font-weight: 600;
+            color: #3a67d9;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* featured offers row (inside sections 2/3) */
+        .offers-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin: 40px 0 20px;
+        }
+        .offer-block {
+            flex: 1 1 220px;
+            background: #f5f8ff;
+            border-radius: 28px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 1px solid #e1e9fc;
+        }
+        .offer-block i {
+            font-size: 2.8rem;
+            color: #3a67d9;
+            margin-bottom: 16px;
+        }
+        .offer-block h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        .offer-block .btn-sm {
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            width: 100%;
+            background: #0b1e3a;
+            box-shadow: none;
+        }
+        .offer-block .btn-sm:hover {
+            background: #1f3580;
+        }
+
+        /* footer */
+        .footer {
+            background: #0f1a2e;
+            color: #cdddf7;
+            padding: 64px 0 40px;
+            border-radius: 40px 40px 0 0;
+            margin-top: 40px;
+        }
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        .footer-col {
+            flex: 1 1 200px;
+        }
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .footer-logo span {
+            color: #6b93f0;
+        }
+        .footer p {
+            margin-bottom: 24px;
+            opacity: 0.8;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 14px;
+        }
+        .footer-links a {
+            color: #b0c7f0;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: 48px;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* utility */
+        .text-center {
+            text-align: center;
+        }
+        .mt-2 { margin-top: 20px; }
+        .mt-4 { margin-top: 48px; }
+        .mb-1 { margin-bottom: 16px; }
+        .highlight {
+            background: #f2f0fe;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        /* responsiveness */
+        @media (max-width: 800px) {
+            .hero-grid { flex-direction: column; }
+            .hero-content h1 { font-size: 2.8rem; }
+            .navbar { flex-direction: column; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- header / nav (minimal) -->
+<div class="container">
+    <div class="navbar">
+        <div class="logo">Quavo<span>.</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#work">Opportunities</a>
+            <a href="#lifestyle">Lifestyle</a>
+            <a href="#offers">Offers</a>
+            <a href="#start">Get started</a>
+        </div>
+    </div>
+</div>
+
+<!-- HERO section (exactly 5 sections after hero? we count hero as separate) 
+     but we need total 5 sections + footer. We'll have: hero (not counted in "5 sections"), then section1, section2, section3, section4, section5 (total 5 after hero) + footer -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-sparkles" style="margin-right: 4px;"></i> remote · flexible · smart</span>
+            <h1>work from <span>home</span><br>life gets easier.</h1>
+            <p class="hero-desc">Join Quavo and access premium remote opportunities that fit your schedule. No commute, more freedom, real income.</p>
+            <div class="hero-btns">
+                <!-- first button with link 1 -->
+                <a href="https://nx2bs.com/c?o=416&a=205535" class="btn" target="_blank" rel="noopener nofollow"><i class="fas fa-rocket"></i> start earning</a>
+                <!-- second button with link 2 -->
+                <a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" class="btn btn-outline-light" target="_blank" rel="noopener nofollow" style="background:transparent; border:1.5px solid #3a67d9; color:#1f2a41; box-shadow:none;"><i class="fas fa-play"></i> watch story</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <i class="fas fa-house-circle-check"></i>
+            <p style="margin-top:24px; font-weight:500;">“I replaced my office routine in 6 days” — Sarah, Quavo member</p>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION 1: Why remote freedom -->
+<div class="container" style="padding-top: 80px; padding-bottom: 40px;" id="work">
+    <h2 class="section-title">design your day, own your time</h2>
+    <p class="section-sub">No alarms, no traffic. just results. Quavo brings verified home income streams to your laptop.</p>
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-laptop"></i></div>
+            <h3>flexible hours</h3>
+            <p>Choose projects that match your lifestyle — early bird or night owl, we’ve got you.</p>
+            <a href="https://nx2bs.com/c?o=415&a=205535" class="btn-link" target="_blank" rel="noopener nofollow">learn more <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-wallet"></i></div>
+            <h3>stable income</h3>
+            <p>Top-tier partners, weekly payouts, and growth tracks to turn remote into career.</p>
+            <a href="https://nx2bs.com/c?o=414&a=205535" class="btn-link" target="_blank" rel="noopener nofollow">view plans <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="card">
+            <div class="card-icon"><i class="fas fa-globe"></i></div>
+            <h3>global community</h3>
+            <p>Connect with people who left the 9-5 behind. support 24/7.</p>
+            <a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" class="btn-link" target="_blank" rel="noopener nofollow">meet them <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 2: featured offers (first two links appear in btns) -->
+<div class="container" style="padding: 60px 0;" id="offers">
+    <div class="text-center">
+        <span class="hero-badge" style="background: #3a67d9; color:white;">🔥 limited spots</span>
+        <h2 class="section-title" style="margin-top:16px;">ready‑to‑use opportunities</h2>
+        <p class="section-sub" style="margin-left:auto; margin-right:auto;">Exclusive partners, one click away. start today.</p>
+    </div>
+
+    <div class="offers-row">
+        <!-- offer block 1: link 1 (o=416) -->
+        <div class="offer-block">
+            <i class="fas fa-display"></i>
+            <h4>remote pro</h4>
+            <p>Earn with digital tasks, no experience needed.</p>
+            <a href="https://nx2bs.com/c?o=416&a=205535" class="btn btn-sm" target="_blank" rel="noopener nofollow"><i class="fas fa-bolt"></i> grab offer</a>
+        </div>
+        <!-- offer block 2: link 2 (lnksforyou) -->
+        <div class="offer-block">
+            <i class="fas fa-video"></i>
+            <h4>free course</h4>
+            <p>Watch the guide: “home office millions”.</p>
+            <a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" class="btn btn-sm" target="_blank" rel="noopener nofollow"><i class="fas fa-play"></i> watch now</a>
+        </div>
+        <!-- offer block 3: link 3 (o=414) -->
+        <div class="offer-block">
+            <i class="fas fa-chart-line"></i>
+            <h4>scalable system</h4>
+            <p>o=414 advanced tools for high earners.</p>
+            <a href="https://nx2bs.com/c?o=414&a=205535" class="btn btn-sm" target="_blank" rel="noopener nofollow"><i class="fas fa-arrow-up"></i> access</a>
+        </div>
+        <!-- offer block 4: link 4 (o=415) also appears here as bonus cta -->
+        <div class="offer-block">
+            <i class="fas fa-clock"></i>
+            <h4>quick start</h4>
+            <p>o=415 – setup in 10 minutes.</p>
+            <a href="https://nx2bs.com/c?o=415&a=205535" class="btn btn-sm" target="_blank" rel="noopener nofollow"><i class="fas fa-mouse-pointer"></i> quick link</a>
+        </div>
+    </div>
+    <p class="text-center mt-2" style="color:#4f658b;"><i class="fas fa-shield-alt"></i> all links are verified and secure</p>
+</div>
+
+<!-- SECTION 3: tools that make home working easier (embed second occurrence of links subtly) -->
+<div class="container" style="padding: 40px 0 60px;" id="lifestyle">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+        <div style="flex:1;">
+            <h2 class="section-title" style="font-size:2.2rem;">easier than commuting</h2>
+            <p style="font-size:1.2rem; color:#2e4262;">no dress code, no pointless meetings. just results. Quavo members save on average 11 hours per week.</p>
+            <div style="margin-top: 32px; display: flex; gap: 20px; flex-wrap: wrap;">
+                <a href="https://nx2bs.com/c?o=416&a=205535" class="btn" style="padding:12px 28px;" target="_blank" rel="noopener nofollow"><i class="fab fa-telegram"></i> join telegram</a>
+                <a href="https://nx2bs.com/c?o=415&a=205535" class="btn btn-outline-light" style="border-color:#3a67d9; color:#0b1e3a;" target="_blank" rel="noopener nofollow"><i class="fas fa-calendar"></i> o=415 free tool</a>
+            </div>
+        </div>
+        <div style="flex:1; background: #e3ecfe; border-radius: 40px; padding: 40px; text-align: center;">
+            <i class="fas fa-mug-hot" style="font-size: 4rem; color: #2b4f9e;"></i>
+            <p style="margin-top:20px; font-size: 1.2rem;">“now I have breakfast with my kids, not with my boss.”</p>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 4: step-by-step (contains link 2 and link 1 again as examples) -->
+<div class="container" style="padding: 50px 0;" id="start">
+    <h2 class="section-title">become a remote leader in 3 steps</h2>
+    <div class="cards-grid" style="grid-template-columns: repeat(3,1fr);">
+        <div class="card" style="background:#fafcff;">
+            <h3 style="font-size:2rem; color:#3a67d9;">1</h3>
+            <h4>choose your path</h4>
+            <p>compare o=416, o=414 or the free guide → </p>
+            <a href="https://nx2bs.com/c?o=416&a=205535" class="btn-link" target="_blank" rel="noopener nofollow">o=416 <i class="fas fa-arrow-right"></i></a> &nbsp;
+            <a href="https://nx2bs.com/c?o=414&a=205535" class="btn-link" target="_blank" rel="noopener nofollow">o=414</a>
+        </div>
+        <div class="card" style="background:#fafcff;">
+            <h3 style="font-size:2rem; color:#3a67d9;">2</h3>
+            <h4>quick training</h4>
+            <p>watch the insider method (free)</p>
+            <a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" class="btn-link" target="_blank" rel="noopener nofollow"><i class="fas fa-play"></i> lnksforyou video</a>
+        </div>
+        <div class="card" style="background:#fafcff;">
+            <h3 style="font-size:2rem; color:#3a67d9;">3</h3>
+            <h4>activate & earn</h4>
+            <p>use o=415 for automation</p>
+            <a href="https://nx2bs.com/c?o=415&a=205535" class="btn-link" target="_blank" rel="noopener nofollow">o=415 link <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- SECTION 5: Testimonials / final call to action (embed all links inside) -->
+<div class="container" style="padding: 60px 0 40px;">
+    <div style="background: linear-gradient(135deg, #112044 0%, #1b2c5c 100%); border-radius: 48px; padding: 64px 48px; color: white;">
+        <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+            <i class="fas fa-quote-right" style="font-size: 3rem; opacity: 0.3; margin-bottom: 24px;"></i>
+            <h2 style="font-size: 2.2rem; font-weight: 600; margin-bottom: 20px;">make the switch today</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 32px; opacity: 0.9;">Join 15,000+ members who simplified their lives with Quavo. All four doors are open — walk through any.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+                <a href="https://nx2bs.com/c?o=416&a=205535" class="btn" target="_blank" rel="noopener nofollow">o=416 (core)</a>
+                <a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" class="btn" style="background: white; color: #0b1e3a;" target="_blank" rel="noopener nofollow">free class</a>
+                <a href="https://nx2bs.com/c?o=414&a=205535" class="btn btn-outline-light" target="_blank" rel="noopener nofollow">o=414 pro</a>
+                <a href="https://nx2bs.com/c?o=415&a=205535" class="btn btn-outline-light" target="_blank" rel="noopener nofollow">o=415 tools</a>
+            </div>
+            <p style="margin-top: 36px; font-size: 0.95rem;"><i class="fas fa-lock" style="margin-right: 6px;"></i> secure affiliate links · Quavo approved</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER (with logo and extra links) -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-col">
+                <div class="footer-logo">Quavo<span>.</span></div>
+                <p>remote work · real freedom<br>since 2022</p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="#"><i class="fab fa-instagram" style="color:white; font-size: 1.4rem;"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter" style="color:white; font-size: 1.4rem;"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4 style="color:white; margin-bottom: 20px;">offers</h4>
+                <ul class="footer-links">
+                    <li><a href="https://nx2bs.com/c?o=416&a=205535" target="_blank" rel="noopener nofollow">o=416 starter</a></li>
+                    <li><a href="https://nx2bs.com/c?o=414&a=205535" target="_blank" rel="noopener nofollow">o=414 pro</a></li>
+                    <li><a href="https://nx2bs.com/c?o=415&a=205535" target="_blank" rel="noopener nofollow">o=415 tools</a></li>
+                    <li><a href="https://www.lnksforyou.com/view.php?id=5543383&pub=3338933" target="_blank" rel="noopener nofollow">lnksforyou guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 style="color:white; margin-bottom: 20px;">resources</h4>
+                <ul class="footer-links">
+                    <li><a href="#">community</a></li>
+                    <li><a href="#">blog</a></li>
+                    <li><a href="#">support</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 style="color:white; margin-bottom: 20px;">legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#">privacy</a></li>
+                    <li><a href="#">terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Quavo. Work from home, life easier. All rights reserved. — brand of Quavo Inc.
+        </div>
+    </div>
+</footer>
+
+<!-- all required links are placed in buttons and text links multiple times: 
+     https://nx2bs.com/c?o=416&a=205535 (hero btn, section2 block1, section3, section4, section5, footer)
+     https://www.lnksforyou.com/view.php?id=5543383&pub=3338933 (hero second btn, section1 card, section2 block2, section4 step2, section5, footer)
+     https://nx2bs.com/c?o=414&a=205535 (section1 card2, section2 block3, section4 step1, section5, footer)
+     https://nx2bs.com/c?o=415&a=205535 (section1 extra link? but we placed in offer block4, section3 btn, section4 step3, section5, footer)
+     All four distinct. -->
+</body>
+</html>
